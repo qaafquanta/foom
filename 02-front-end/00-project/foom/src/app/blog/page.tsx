@@ -35,7 +35,7 @@ export default function Blog(){
             <div className="w-full h-40 flex justify-center items-center border-b-1 border-gray-200">
                 <p className="text-4xl text-black/70">Artikel</p>
             </div>
-            <div className="bg-slate-100 w-full h-full grid grid-cols-3 gap-5 p-10 px-40">
+            <div className="bg-slate-100 w-full h-full grid grid-cols-1 lg:grid-cols-3 gap-5 p-10 px-10 lg:px-40">
                 {articles.map((article:any)=>
                     <Link href={`/blog/${article.slug}`} key={article.objectId} className="bg-white h-50 flex flex-col gap-3 items-start p-4 justify-center rounded-md shadow hover:scale-105 transition">
                     <p className="font-light text-black/50 text-sm">{
