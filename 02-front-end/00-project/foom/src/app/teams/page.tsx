@@ -1,7 +1,5 @@
 'use client'
 import { useEffect,useState } from 'react';
-import { useBlogStore } from '@/store/blogStore';
-import Link from 'next/link';
 
 export default function Teams(){
     const [users,setUsers] = useState([])
@@ -24,9 +22,9 @@ export default function Teams(){
             "Building strong connections with FOOM enthusiasts everywhere.",
             "Making every FOOM event unforgettable and full of energy."
             ];
-            let response = await fetch("https://randomuser.me/api?results=6",{method:"GET"});
-            let data = await response.json();
-            setUsers(data.results.map((user:any,index:number)=>{
+            const response = await fetch("https://randomuser.me/api?results=6",{method:"GET"});
+            const data = await response.json();
+            setUsers(data.results.map((user:{name:{first:string,last:string,},picture:{large:string},location:{country:string}},index:number)=>{
                 return {
                     name: `${user.name.first} ${user.name.last}`,
                     photo: user.picture.large,
@@ -47,7 +45,7 @@ export default function Teams(){
                 <p className="text-4xl text-black/70">Teams</p>
             </div>
             <div className="bg-slate-100 w-full h-full grid grid-cols-1 lg:grid-cols-3 gap-10 p-10 px-10 lg:px-40">
-                {users.map((user:any)=>
+                {users.map((user:{objectId:string,photo:string,name:string,role:string,bio:string})=>
                     <div key={user.objectId} className=" bg-white h-100 flex flex-col gap-5 items-center p-4 justify-center rounded-md shadow hover:scale-105 transition">
                         <img src={user.photo} className="rounded-full shadow-xl"></img>
                         <p className="font-medium text-2xl tracking-wide">{user.name}</p>

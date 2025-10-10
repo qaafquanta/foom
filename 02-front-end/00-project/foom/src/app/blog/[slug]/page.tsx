@@ -1,6 +1,5 @@
 'use client'
 import {useBlogStore} from '@/store/blogStore';
-import Navbar from '@/components/navbar'
 
 export default function BlogDetail({ params }: { params: { slug: string } }){
     

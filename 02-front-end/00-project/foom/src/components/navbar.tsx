@@ -1,12 +1,10 @@
 'use server'
 import Image from 'next/image';
 import Link from 'next/link';
-import MenuImage from '../../public/menu.svg'
-import FoomImage from '../../public/foom.svg'
-import SearchImage from '../../public/search.svg'
-import PersonImage from '../../public/person2.svg'
-import {SignOut} from './sign-out'
-import {auth} from '@/auth'
+import FoomImage from '../../public/foom.svg';
+import PersonImage from '../../public/person2.svg';
+import {SignOut} from './sign-out';
+import {auth} from '@/auth';
 
 // import {useRouter} from 'next/navigation'
 
@@ -28,7 +26,7 @@ export default async function Navbar(){
           <div id="nav-end" className="flex justiy-center items-center h-8 gap-5 w-40 scale-50 lg:scale-100">
             {session?
             <>
-            <img src={session.user?.image} className="w-8 h-8 rounded-full " alt="search button"></img>
+            <img src={session.user?.image as string} className="w-8 h-8 rounded-full " alt="search button"></img>
             <SignOut/>
             </>
             

@@ -1,9 +1,8 @@
 'use client'
 import Image from "next/image";
-import Link from "next/link";
-import Navbar from "@/components/navbar"
-import Product from "@/components/product"
-import { useEffect, useState } from 'react'
+import Product from "@/components/product";
+import { useEffect, useState } from 'react';
+import type { ProductType } from "@/components/product";
 
 
 //<h1 className="w-fit font-montserrat font-semibold text-9xl bg-gradient-to-br from-emerald-600/0 via-emerald-500 to-emerald-600/0 bg-clip-text text-transparent"
@@ -26,7 +25,7 @@ const [products,setProducts] = useState([])
   },[])
   
 
-  const review = function(key:any){
+  const review = function(key:number){
     return(
           <div id="card" key={key} className="h-60 lg:h-120 w-70 bg-white rounded-md overflow-hidden shadow-xl hover:scale-105 transition-all">
             <img src="https://cdn.shopify.com/s/files/1/0274/4496/9506/files/Pod_Y_Square.png?v=1756265014" className="w-full"/>
@@ -41,9 +40,8 @@ const [products,setProducts] = useState([])
                 </div>
               
               </div>
-              <p>"wow"</p>
-            </div>
-            
+              <p>&ldquo;wow&rdquo;</p>
+            </div>   
           </div>
           )}
 
@@ -81,7 +79,7 @@ const [products,setProducts] = useState([])
         <p className="text-3xl ">Products Highlight</p>
         <div id="container-card" className="w-full flex flex-row py-10 gap-5">
           {
-            products.map((curr:object,index)=>{return <Product key={index} x={curr}/>})
+            products.map((curr:ProductType,index)=>{return <Product key={index} x={curr}/>})
           }
         </div>
       </div>

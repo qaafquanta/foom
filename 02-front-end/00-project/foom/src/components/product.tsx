@@ -1,4 +1,14 @@
-export default function Product({x}:any){
+type ProductProps = {
+  x: ProductType
+};
+export type ProductType = {
+  name: string;
+  image: string;
+  price: string;
+  real_price: string;
+  objectId: string;
+}
+export default function Product({x}:ProductProps){
     return (
     <div id="card"  className=" h-120 w-70 bg-white rounded-md overflow-hidden shadow-xl hover:-translate-y-2 transition-all">
             <img src={x.image} className="w-full"/>

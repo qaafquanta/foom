@@ -1,7 +1,7 @@
 'use client'
-import Navbar from '@/components/navbar';
 import Product from '@/components/product';
 import {useEffect, useState} from 'react';
+import type { ProductType } from '@/components/product';
 export default function Products(){
     const [products,setProducts] = useState([])
 
@@ -23,7 +23,7 @@ export default function Products(){
                 <p className="text-3xl ">Products</p>
                     <div id="container-card" className=" -ml-20 lg:-ml-0 scale-50 lg:scale-100 w-full flex flex-row lg:py-10 gap-5">
                     {
-                        products.map((curr:{objectId:string})=>{return(
+                        products.map((curr:ProductType)=>{return(
                             <div key={curr.objectId}>
                                 <Product x={curr}/>
                             </div>

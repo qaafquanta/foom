@@ -1,7 +1,5 @@
 'use client';
 import {useState} from 'react';
-import { useBlogStore } from '@/store/blogStore';
-import  Navbar  from "@/components/navbar"
 // import { fetchArticle } from '../../../lib/get-articles';
 
 export default function CreateBlog(){
